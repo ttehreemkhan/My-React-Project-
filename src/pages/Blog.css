@@ -1,0 +1,111 @@
+/* Dark full background */
+.blog-section {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 120px 20px;
+  color: #ffffff;
+  font-family: "Inter", sans-serif;
+}
+
+/* Blurred glowing balls */
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.8;
+  animation: float 6s ease-in-out infinite alternate;
+}
+
+.glow1 {
+  width: 250px;
+  height: 250px;
+  background: #00aaff;
+  top: 80px;
+  left: -60px;
+}
+
+.glow2 {
+  width: 300px;
+  height: 300px;
+  background: #7557ff;
+  bottom: 150px;
+  right: -50px;
+}
+
+.glow3 {
+  width: 200px;
+  height: 200px;
+  background: #ffcc66;
+  bottom: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* floating animation */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(30px); }
+}
+
+/* Cards */
+.blog-join,
+.blog-contact {
+  background: rgba(255, 255, 255, 0.03);
+  padding: 50px 40px;
+  border-radius: 20px;
+  backdrop-filter: blur(25px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  margin-bottom: 60px;
+}
+
+.blog-title {
+  font-size: 34px;
+  font-weight: 700;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+.blog-text {
+  font-size: 17px;
+  line-height: 1.7;
+  color: #dddddd;
+  margin-bottom: 18px;
+}
+
+.blog-link {
+  margin-top: 15px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #8ab4ff;
+  cursor: pointer;
+}
+
+.blog-link:hover {
+  text-decoration: underline;
+}
+
+/* Contact button */
+.contact-btn {
+  background: linear-gradient(90deg, #5887ff, #8d5bff);
+  color: white;
+  border: none;
+  padding: 12px 30px;
+  font-size: 15px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.contact-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .blog-title { font-size: 26px; }
+  .blog-text { font-size: 15px; }
+  .contact-btn { width: 100%; }
+}

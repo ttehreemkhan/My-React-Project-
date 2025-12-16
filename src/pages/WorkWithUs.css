@@ -1,0 +1,209 @@
+/* -----------------------------
+   WORKWITHUS SECTION
+-------------------------------*/
+.work-section {
+  width: 100%;
+  padding: 60px 20px 100px;
+  background-color: #222;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 90px;
+}
+
+/* -----------------------------
+   TOP GLOW + FLOATING ICONS
+-------------------------------*/
+.top-glow {
+  position: relative;
+  width: 100%;
+  max-width: 1200px;
+  height: 330px;
+  display: flex;
+  align-items: flex-start;
+  overflow: visible;
+}
+
+.top-glow::before,
+.top-glow::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: 0.7;
+}
+
+.top-glow::before {
+  width: 480px;
+  height: 480px;
+  top: -120px;
+  left: -80px;
+  background: radial-gradient(circle, #7557ff65 0%, transparent 70%);
+  animation: glowMove 6s ease-in-out infinite alternate;
+}
+
+.top-glow::after {
+  width: 320px;
+  height: 320px;
+  top: -60px;
+  left: 60px;
+  background: radial-gradient(circle, #4a3df755 0%, transparent 75%);
+  animation: glowMove2 7s ease-in-out infinite alternate;
+}
+
+@keyframes glowMove {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(25px) scale(1.08); }
+}
+
+@keyframes glowMove2 {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(18px) scale(1.05); }
+}
+
+.icon-wrapper {
+  position: relative;
+  width: 280px;
+  height: 160px;
+}
+
+.float-icon {
+  position: absolute;
+  width: 115px;
+  animation: floatIcon 3.5s ease-in-out infinite;
+  opacity: 0.95;
+}
+
+.icon1 { top: 45px; left: 0; --r: -10deg; }
+.icon2 { top: -5px; left: 85px; --r: 12deg; }
+.icon3 { top: 55px; left: 170px; --r: -7deg; }
+
+@keyframes floatIcon {
+  0% { transform: translateY(0) rotate(var(--r)); }
+  50% { transform: translateY(-10px) rotate(var(--r)); }
+  100% { transform: translateY(0) rotate(var(--r)); }
+}
+
+/* -----------------------------
+   PARTNERS SECTION
+-------------------------------*/
+.partners-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1200px;
+  gap: 50px;
+  flex-wrap: wrap;
+  margin-top: 50px;
+}
+
+.partners-title {
+  font-size: 42px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #fff;
+  flex: 1 1 300px;
+}
+
+.partners-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 140px);
+  grid-gap: 30px;
+  flex: 2 1 600px;
+}
+
+.partners-grid img {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  padding: 10px;
+  border-radius: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+/* -----------------------------
+   TESTIMONIAL SECTION
+-------------------------------*/
+.testimonial {
+  width: 100%;
+  max-width: 900px;
+  text-align: center;
+  margin-top: 80px;
+}
+
+.testimonial h2 {
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 20px;
+}
+
+.sub-text,
+.review-text,
+.ceo {
+  color: #f7f7f7;
+}
+
+.sub-text { font-size: 18px; margin-bottom: 30px; }
+.review-text { font-size: 16px; line-height: 1.6; margin-bottom: 20px; }
+.ceo { 
+  font-weight: 600; 
+  font-size: 16px; 
+  display: flex; 
+  justify-content: center; 
+  align-items: center; 
+  gap: 15px; 
+  margin-top: 10px; 
+}
+
+.ceo img { border-radius: 50%; }
+/* -----------------------------
+   MOBILE / SMALL SCREENS
+-------------------------------*/
+@media (max-width: 576px) {
+  .work-section {
+    padding: 40px 15px 60px; 
+    margin-top: 70px;
+    overflow: hidden;
+  }
+/* 
+  .top-glow {
+    height: 180px;
+  }
+  .float-icon { width: 55px; }
+  .icon1 { top: 15px; left: 10px; }
+  .icon2 { top: 0px; left: 70px; }
+  .icon3 { top: 35px; left: 130px; } */
+
+  .partners-row {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px; /* reduce spacing between title & grid */
+  }
+
+  .partners-title {
+    font-size: 28px;
+    text-align: center;
+    line-height: 1.2;
+  }
+
+  .partners-grid {
+    grid-template-columns: repeat(2, 95px);
+    grid-gap: 15px;
+  }
+  .partners-grid img {
+    display: grid;
+    width: 95px;
+    height: 95px;
+  }
+
+  .testimonial {
+    margin-top: 50px; /* tighter spacing */
+    padding: 0 10px;
+  }
+  .testimonial h2 { font-size: 24px; }
+  .sub-text { font-size: 15px; margin-bottom: 20px; }
+  .review-text { font-size: 14px; line-height: 1.4; margin-bottom: 15px; }
+  .ceo { font-size: 14px; gap: 10px; }
+}

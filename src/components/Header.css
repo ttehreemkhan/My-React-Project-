@@ -1,0 +1,205 @@
+/* Main Header */
+.header {
+  width: 100%;
+  height: 16vh;
+  background: #665DCD;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000; /* make sure header is above everything */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+  overflow: visible; /* <- allow menu to overflow */
+}
+
+
+/* Navbar */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding:20px 20px;
+  transition: 0.3s ease;
+}
+
+.logo {
+  width: 85px;
+}
+
+/* =============== NAV LINKS ================= */
+.nav-links {
+  display: flex;
+  gap: 40px;
+  list-style: none;
+  font-size: 18px;
+  font-weight: 500;
+  transition: 0.4s ease;
+}
+
+.nav-links li {
+  position: relative;
+  padding: 6px 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+/* Light blue background on hover */
+.nav-links li:hover {
+  background: #e0f0ff;
+}
+
+/* Active Page Highlight */
+.nav-links li.active {
+  background: #d7edff;
+}
+
+/* Animated underline */
+.nav-links li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 0%;
+  height: 2px;
+  background: #007bff;
+  transition: 0.3s;
+}
+
+.nav-links li:hover::after,
+.nav-links li.active::after {
+  width: 100%;
+}
+
+/* Link text */
+.nav-links a {
+  text-decoration: none;
+  color: black;
+  transition: 0.3s;
+}
+
+/* =============== 3D BUTTON ================= */
+.contact-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #2563eb;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 40px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: 0.2s ease-in-out;
+  box-shadow: 0 6px 0 #1e40af;
+}
+
+/* Button press effect */
+.contact-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 2px 0 #1e40af;
+}
+.dot {
+  width: 14px;
+  height: 14px;
+  background: #2563eb;
+  border-radius: 50%;
+  box-shadow: 0 3px 0 #007bff;
+  transition: 0.3s;
+}
+
+.contact-btn:active .dot {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #d4a90d;
+}
+
+/* =============== BUTTON POSITION =============== */
+
+/* Button visible in desktop only */
+.desktop-btn {
+  display: block;
+}
+
+/* Button hidden in mobile initially */
+.mobile-btn {
+  display: none;
+}
+
+/* =============== MOBILE MENU =============== */
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: black;
+  border-radius: 3px;
+  transition: 0.3s;
+}
+
+
+/* ========== MOBILE STYLING ========== */
+@media (max-width: 850px) {
+
+  .nav-links {
+    position: absolute;
+    top: 80px;
+    right: 0;
+    background: #4bbcd0; /* Dark purple/navy color */
+    flex-direction: column;
+    color: white;
+    width: 220px;
+    padding: 20px;
+    box-shadow: -2px 5px 10px rgba(0,0,0,0.2);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-20px);
+    transition: all 0.3s ease;
+    z-index: 1000;
+  }
+
+  .nav-links.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+  .nav-links li {
+    padding: 10px;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+  }
+
+  /* Hover effect */
+  .nav-links li:hover {
+    background: #d7edff; /* lighter purple for hover */
+  }
+
+  /* Active/Clicked menu item */
+  .nav-links li.active {
+    background: #007bff; /* coral color when clicked */
+    color: #4bbcd0;
+  }
+
+  .desktop-btn {
+    display: none;
+  }
+
+  .mobile-btn {
+    display: block;
+    margin-top: 10px;
+  }
+
+  .mobile-btn .contact-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
